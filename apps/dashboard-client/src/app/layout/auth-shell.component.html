@@ -1,0 +1,75 @@
+<main class="grid min-h-screen bg-surface font-sans lg:grid-cols-2">
+  <section class="hidden bg-primary p-10 text-surface lg:flex lg:flex-col lg:justify-between">
+    <a class="flex items-center gap-3 text-lg font-black" routerLink="/auth/login">
+      <span class="grid size-11 place-items-center rounded-xl bg-accent text-primary">T</span>
+      Timely School
+    </a>
+
+    <div class="max-w-xl">
+      <p class="text-sm font-bold uppercase text-accent">Tableau de bord client</p>
+      <h1 class="mt-4 text-5xl font-black leading-tight">Un espace clair pour piloter l'année scolaire.</h1>
+      <p class="mt-5 text-lg text-surface">
+        Les accès, l'abonnement et la configuration restent lisibles dès les premières minutes.
+      </p>
+
+      <div class="mt-8 grid gap-3 text-sm font-semibold text-surface">
+        <div class="flex items-center gap-3">
+          <span class="grid size-9 place-items-center rounded-lg bg-accent text-primary">
+            <span class="material-icons-outlined">verified_user</span>
+          </span>
+          Parcours sécurisé et guidé
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="grid size-9 place-items-center rounded-lg bg-accent text-primary">
+            <span class="material-icons-outlined">school</span>
+          </span>
+          Pensé pour les équipes scolaires
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="grid size-9 place-items-center rounded-lg bg-accent text-primary">
+            <span class="material-icons-outlined">payments</span>
+          </span>
+          Abonnement et paiement au même endroit
+        </div>
+      </div>
+    </div>
+
+    <footer class="grid gap-2 text-sm text-surface">
+      <span>Aide · Conditions d'utilisation · Confidentialité</span>
+      <span>Timely School © 2026</span>
+    </footer>
+  </section>
+
+  <section class="grid place-items-center px-4 py-8 sm:px-6 lg:px-12">
+    <div class="w-full max-w-xl">
+      <a class="mb-8 flex items-center gap-3 font-black text-primary lg:hidden" routerLink="/auth/login">
+        <span class="grid size-10 place-items-center rounded-lg bg-primary text-surface">T</span>
+        Timely School
+      </a>
+
+      <div class="rounded-xl border border-primary shadow-xl">
+        <div class="p-6 sm:p-8">
+          <div class="mb-7 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-bold uppercase text-primary">{{ eyebrow }}</p>
+              <h1 class="mt-1 text-3xl font-black leading-tight text-primary">{{ title }}</h1>
+              @if (description) {
+                <p class="mt-2 text-sm leading-6 text-primary">{{ description }}</p>
+              }
+            </div>
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent text-primary">
+              <span class="material-icons-outlined">{{ icon }}</span>
+            </span>
+          </div>
+
+          <ng-content />
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-primary">
+        <a class="font-semibold" routerLink="/auth/forgot-password">Besoin d'aide ?</a>
+        <span>Assistance Timely School</span>
+      </div>
+    </div>
+  </section>
+</main>

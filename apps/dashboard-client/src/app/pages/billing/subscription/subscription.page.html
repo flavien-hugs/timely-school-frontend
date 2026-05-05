@@ -1,0 +1,95 @@
+<section class="mb-7 flex flex-wrap items-start justify-between gap-4">
+  <div>
+    <p class="text-sm font-bold uppercase text-primary">Abonnement</p>
+    <h1 class="mt-1 text-3xl font-black text-primary md:text-4xl">Choisir l'offre de l'établissement</h1>
+    <p class="mt-2 text-primary">Sélectionnez une offre, puis confirmez le paiement sur l'étape suivante.</p>
+  </div>
+  <a routerLink="/payment" class="btn btn-secondary">
+    <span class="material-icons-outlined">payments</span>
+    Paiement
+  </a>
+</section>
+
+@if (loading()) {
+  <div class="grid min-h-80 place-items-center">
+    <div class="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+  </div>
+} @else if (details()) {
+  <section class="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-primary bg-surface p-5 shadow-sm">
+    <div>
+      <timely-status-badge [status]="details()!.subscription.status" />
+      <h2 class="mt-2 text-2xl font-black text-primary">{{ details()!.plan.name }}</h2>
+      <p class="text-primary">Fin de période : {{ formatDate(details()!.subscription.current_period_end) }}</p>
+    </div>
+
+    <div class="toggle-group" role="group" aria-label="Cycle de facturation">
+      <button
+        type="button"
+        class="toggle-item"
+        [class.active]="billingCycle() === 'MONTHLY'"
+        (click)="changeBilling('MONTHLY')"
+      >Mensuel</button>
+      <button
+        type="button"
+        class="toggle-item"
+        [class.active]="billingCycle() === 'YEARLY'"
+        (click)="changeBilling('YEARLY')"
+      >Annuel</button>
+    </div>
+  </section>
+
+  <section class="grid gap-4 xl:grid-cols-3">
+    @for (plan of plans(); track plan.id) {
+      <div class="rounded-xl border border-primary shadow-sm">
+        <div class="flex h-full flex-col p-6">
+          <div class="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-black text-primary">{{ plan.name }}</h2>
+              <p class="mt-2 min-h-16 text-sm leading-6 text-primary">{{ plan.description }}</p>
+            </div>
+            @if (plan.id === details()!.subscription.plan_id) {
+              <span class="rounded-full bg-accent px-3 py-1 text-xs font-bold text-primary">Sélectionné</span>
+            }
+          </div>
+
+          <p class="mb-5 text-3xl font-black text-primary">
+            {{ priceFor(plan) }}
+            <span class="text-sm font-semibold text-primary">{{ billingCycle() === "YEARLY" ? "/an" : "/mois" }}</span>
+          </p>
+
+          <ul class="mb-6 grid gap-3 text-sm text-primary">
+            <li class="flex gap-2">
+              <span class="material-icons-outlined text-primary">check_circle</span>
+              {{ plan.max_classes }} classes
+            </li>
+            <li class="flex gap-2">
+              <span class="material-icons-outlined text-primary">check_circle</span>
+              {{ plan.max_teachers }} enseignants
+            </li>
+            <li class="flex gap-2">
+              <span class="material-icons-outlined text-primary">check_circle</span>
+              {{ plan.max_generations_per_month }} générations/mois
+            </li>
+            <li class="flex gap-2">
+              <span class="material-icons-outlined text-primary">check_circle</span>
+              {{ plan.can_export_excel ? "Exports PDF et Excel" : "Export PDF" }}
+            </li>
+          </ul>
+
+          <button
+            class="btn btn-primary mt-auto h-11 w-full"
+            type="button"
+            (click)="selectPlan(plan.id)"
+            [disabled]="selectingPlanId() !== null"
+          >
+            @if (selectingPlanId() === plan.id) {
+              Préparation...
+            } @else {
+              Choisir et payer
+            }
+          </button>
+        </div>
+      </div>
+    }
+  </section>
+}

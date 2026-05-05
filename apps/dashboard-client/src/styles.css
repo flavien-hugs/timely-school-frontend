@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-colors;
+    }
+
+    .btn-primary {
+        @apply btn bg-primary text-surface hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .btn-secondary {
+        @apply btn bg-surface border border-primary text-primary hover:bg-accent;
+    }
+
+    .btn-icon {
+        @apply inline-flex items-center justify-center w-10 h-10 rounded-lg hover:bg-accent transition-colors;
+    }
+
+    .form-input {
+        @apply w-full px-4 py-3 rounded-lg border border-primary bg-surface text-primary placeholder-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/50;
+    }
+
+    .form-select {
+        @apply form-input appearance-none cursor-pointer pr-10;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236B7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+        background-position: right 0.5rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+    }
+
+    .form-label {
+        @apply block text-sm font-semibold text-primary mb-2;
+    }
+
+    .form-error {
+        @apply text-sm text-red-500 mt-1;
+    }
+
+    .input-group {
+        @apply flex items-center gap-2 px-4 py-3 rounded-lg border border-primary bg-surface;
+    }
+
+    .input-group input,
+    .input-group select {
+        @apply border-0 shadow-none ring-0 outline-none;
+    }
+
+    .toggle-group {
+        @apply inline-flex gap-0 rounded-lg border border-primary overflow-hidden;
+    }
+
+    .toggle-item {
+        @apply flex-1 px-4 py-2 text-center font-medium cursor-pointer transition-colors bg-surface text-primary border-r border-primary last:border-r-0 hover:bg-accent;
+    }
+
+    .toggle-item.active {
+        @apply bg-primary text-surface;
+    }
+}

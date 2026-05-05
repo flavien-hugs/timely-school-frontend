@@ -1,0 +1,66 @@
+<div class="min-h-screen bg-surface font-sans lg:grid lg:grid-cols-4 xl:grid-cols-6">
+  <aside class="border-b border-primary bg-surface px-5 py-5 lg:min-h-screen lg:border-b-0 lg:border-r xl:col-span-1">
+    <a routerLink="/dashboard" class="mb-8 flex items-center gap-3 font-black text-primary">
+      <span class="grid size-10 place-items-center rounded-lg bg-primary text-lg text-surface">T</span>
+      <span>Timely School</span>
+    </a>
+
+    <nav class="grid gap-1">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="bg-accent"
+        class="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-primary transition-colors hover:bg-accent"
+      >
+        <span class="material-icons-outlined">dashboard</span>
+        Aperçu
+      </a>
+      <a routerLink="/dashboard" class="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-primary transition-colors hover:bg-accent">
+        <span class="material-icons-outlined">meeting_room</span>
+        Classes
+      </a>
+      <a routerLink="/dashboard" class="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-primary transition-colors hover:bg-accent">
+        <span class="material-icons-outlined">groups</span>
+        Enseignants
+      </a>
+      <a routerLink="/dashboard" class="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-primary transition-colors hover:bg-accent">
+        <span class="material-icons-outlined">menu_book</span>
+        Matières
+      </a>
+      <a routerLink="/dashboard" class="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-primary transition-colors hover:bg-accent">
+        <span class="material-icons-outlined">calendar_month</span>
+        Emplois du temps
+      </a>
+      <a
+        routerLink="/subscription"
+        routerLinkActive="bg-accent"
+        class="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-primary transition-colors hover:bg-accent"
+      >
+        <span class="material-icons-outlined">credit_card</span>
+        Abonnement
+      </a>
+      <a
+        routerLink="/payment"
+        routerLinkActive="bg-accent"
+        class="flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-primary transition-colors hover:bg-accent"
+      >
+        <span class="material-icons-outlined">payments</span>
+        Paiement
+      </a>
+    </nav>
+
+    <div class="mt-10 rounded-lg border border-primary bg-surface p-4">
+      <p class="text-xs font-bold uppercase text-primary">Établissement</p>
+      <p class="mt-1 font-bold text-primary">{{ auth.school()?.name }}</p>
+      <p class="text-sm text-primary">{{ auth.user()?.email }}</p>
+    </div>
+
+    <button class="btn btn-secondary mt-5 w-full" type="button" (click)="logout()">
+      <span class="material-icons-outlined">logout</span>
+      Déconnexion
+    </button>
+  </aside>
+
+  <main class="min-w-0 p-5 sm:p-8 lg:col-span-3 xl:col-span-5">
+    <router-outlet />
+  </main>
+</div>

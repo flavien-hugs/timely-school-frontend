@@ -1,0 +1,117 @@
+<section class="mb-7 flex flex-wrap items-start justify-between gap-4">
+  <div>
+    <p class="text-sm font-bold uppercase text-primary">Paiement</p>
+    <h1 class="mt-1 text-3xl font-black text-primary md:text-4xl">Confirmer le règlement</h1>
+    <p class="mt-2 text-primary">Soumettez la référence du paiement pour lancer la validation administrative.</p>
+  </div>
+  <a routerLink="/subscription" class="btn btn-secondary">
+    <span class="material-icons-outlined">arrow_back</span>
+    Changer d'offre
+  </a>
+</section>
+
+@if (loading()) {
+  <div class="grid min-h-80 place-items-center">
+    <div class="h-10 w-10 animate-spin rounded-full border-4 border-primary border-t-transparent"></div>
+  </div>
+} @else if (details()) {
+  <section class="grid gap-5 xl:grid-cols-3">
+    <div class="rounded-xl border border-primary shadow-sm xl:col-span-1">
+      <div class="p-6">
+        <p class="text-sm font-bold uppercase text-primary">Récapitulatif</p>
+        <h2 class="mt-2 text-2xl font-black text-primary">{{ details()!.plan.name }}</h2>
+        <p class="mt-2 text-sm leading-6 text-primary">{{ details()!.plan.description }}</p>
+
+        <hr class="my-5 border-primary" />
+
+        <dl class="grid gap-4 text-primary">
+          <div>
+            <dt class="text-xs font-bold uppercase">Montant</dt>
+            <dd class="mt-1 text-3xl font-black">{{ currentAmount() }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase">Cycle</dt>
+            <dd class="mt-1 font-semibold">{{ details()!.subscription.billing_cycle === "YEARLY" ? "Annuel" : "Mensuel" }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase">Statut</dt>
+            <dd class="mt-2">
+              <timely-status-badge [status]="details()!.subscription.status" />
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase">Fin de période</dt>
+            <dd class="mt-1 font-semibold">{{ formatDate(details()!.subscription.current_period_end) }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-primary shadow-sm xl:col-span-2">
+      <div class="p-6">
+        @if (submittedPayment()) {
+          <div class="grid min-h-72 place-items-center text-center">
+            <div class="max-w-md">
+              <span class="mx-auto grid size-14 place-items-center rounded-xl bg-accent text-primary">
+                <span class="material-icons-outlined">task_alt</span>
+              </span>
+              <h2 class="mt-5 text-2xl font-black text-primary">Paiement soumis</h2>
+              <p class="mt-2 text-primary">
+                Votre demande de validation a été enregistrée. Vous pouvez poursuivre la configuration de l'établissement.
+              </p>
+              <p class="mt-4 rounded-lg border border-primary bg-accent p-3 text-sm font-semibold text-primary">
+                Référence : {{ submittedPayment()!.provider_reference }}
+              </p>
+              <a routerLink="/dashboard" class="btn btn-primary mt-6 h-12 px-6">
+                Accéder au tableau de bord
+                <span class="material-icons-outlined">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        } @else {
+          <div class="mb-6">
+            <p class="text-sm font-bold uppercase text-primary">Paiement manuel</p>
+            <h2 class="mt-1 text-2xl font-black text-primary">Ajouter une référence</h2>
+            <p class="mt-2 text-primary">Mobile money, virement, espèces ou chèque peuvent être vérifiés par l'administration.</p>
+          </div>
+
+          <form class="grid gap-4 md:grid-cols-2" [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
+            <div class="grid gap-1">
+              <label class="form-label" for="payment_method">Méthode</label>
+              <select id="payment_method" class="form-select" formControlName="payment_method">
+                <option value="mobile_money">Mobile money</option>
+                <option value="bank_transfer">Virement bancaire</option>
+                <option value="cash">Espèces</option>
+                <option value="check">Chèque</option>
+              </select>
+            </div>
+
+            <div class="grid gap-1">
+              <label class="form-label" for="provider_reference">Référence du paiement</label>
+              <div class="input-group">
+                <span class="material-icons-outlined text-xl text-primary/60">confirmation_number</span>
+                <input
+                  id="provider_reference"
+                  class="flex-1 bg-transparent text-primary placeholder-primary/50 outline-none"
+                  formControlName="provider_reference"
+                  autocomplete="off"
+                />
+              </div>
+              @if (paymentForm.controls.provider_reference.invalid && paymentForm.controls.provider_reference.touched) {
+                <span class="form-error">Référence requise.</span>
+              }
+            </div>
+
+            <button class="btn btn-primary h-12 w-full md:col-span-2" type="submit" [disabled]="paymentLoading()">
+              @if (paymentLoading()) {
+                Envoi...
+              } @else {
+                Soumettre le paiement
+              }
+            </button>
+          </form>
+        }
+      </div>
+    </div>
+  </section>
+}

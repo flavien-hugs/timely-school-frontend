@@ -1,0 +1,65 @@
+<timely-auth-shell
+  eyebrow="Vérification"
+  title="Confirmer votre email"
+  description="Saisissez le code à 6 chiffres généré pour sécuriser l'accès à votre espace."
+  icon="mark_email_read"
+>
+  <form class="grid gap-4" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="grid gap-1">
+      <label class="form-label" for="email">Adresse email <span class="text-red-500">*</span></label>
+      <div class="input-group">
+        <span class="material-icons-outlined text-xl text-primary/60">mail</span>
+        <input
+          id="email"
+          class="flex-1 bg-transparent text-primary placeholder-primary/50 outline-none"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+        />
+      </div>
+      @if (form.controls.email.hasError("email") && form.controls.email.touched) {
+        <span class="form-error">Adresse email invalide.</span>
+      }
+    </div>
+
+    <div class="grid gap-1">
+      <label class="form-label" for="code">Code de vérification <span class="text-red-500">*</span></label>
+      <div class="input-group">
+        <span class="material-icons-outlined text-xl text-primary/60">pin</span>
+        <input
+          id="code"
+          class="flex-1 bg-transparent text-primary placeholder-primary/50 outline-none"
+          inputmode="numeric"
+          maxlength="6"
+          formControlName="code"
+          autocomplete="one-time-code"
+        />
+      </div>
+    </div>
+
+    @if (devCode()) {
+      <div class="rounded-lg border border-primary bg-accent p-3 text-sm font-semibold text-primary">
+        Code de test : {{ devCode() }}
+      </div>
+    }
+
+    <button class="btn btn-primary h-12 w-full" type="submit" [disabled]="loading()">
+      @if (loading()) {
+        Vérification...
+      } @else {
+        Vérifier et continuer
+      }
+    </button>
+  </form>
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
+    <button class="font-semibold text-primary hover:underline" type="button" (click)="resendCode()" [disabled]="resendLoading()">
+      @if (resendLoading()) {
+        Envoi...
+      } @else {
+        Renvoyer le code
+      }
+    </button>
+    <a class="font-semibold text-primary hover:underline" routerLink="/auth/login">Retour connexion</a>
+  </div>
+</timely-auth-shell>

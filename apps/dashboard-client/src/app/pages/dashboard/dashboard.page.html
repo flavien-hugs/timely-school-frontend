@@ -1,0 +1,75 @@
+<section class="mb-7 flex flex-wrap items-start justify-between gap-4">
+  <div>
+    <p class="text-sm font-bold uppercase text-primary">Tableau de bord client</p>
+    <h1 class="mt-1 text-3xl font-black text-primary md:text-4xl">{{ auth.school()?.name }}</h1>
+    <p class="mt-2 text-primary">{{ auth.school()?.type }} · {{ auth.school()?.city }}, {{ auth.school()?.country }}</p>
+  </div>
+  <a routerLink="/subscription" class="btn btn-secondary">
+    <span class="material-icons-outlined">credit_card</span>
+    Abonnement
+  </a>
+</section>
+
+<section class="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+  @for (metric of metrics; track metric.label) {
+    <div class="rounded-xl border border-primary shadow-sm">
+      <div class="flex items-center gap-4 p-5">
+        <span class="grid size-12 place-items-center rounded-lg bg-accent text-primary">
+          <span class="material-icons-outlined">{{ metric.icon }}</span>
+        </span>
+        <div>
+          <p class="text-sm font-semibold text-primary">{{ metric.label }}</p>
+          <strong class="block text-2xl font-black text-primary">{{ metric.value }}</strong>
+          <span class="text-sm text-primary">{{ metric.hint }}</span>
+        </div>
+      </div>
+    </div>
+  }
+</section>
+
+<section class="grid gap-5 xl:grid-cols-3">
+  <div class="rounded-xl border border-primary shadow-sm xl:col-span-2">
+    <div class="p-6">
+      <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p class="text-sm font-bold uppercase text-primary">Configuration</p>
+          <h2 class="text-2xl font-black text-primary">Ressources scolaires</h2>
+        </div>
+        <timely-status-badge [status]="auth.subscription()?.status ?? 'TRIAL'" />
+      </div>
+
+      <div class="grid gap-3">
+        @for (step of setupSteps; track step.title) {
+          <article class="flex gap-3 rounded-xl border border-primary bg-surface p-4">
+            <span class="material-icons-outlined text-primary">task_alt</span>
+            <div>
+              <h3 class="font-bold text-primary">{{ step.title }}</h3>
+              <p class="text-sm text-primary">{{ step.text }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-xl border border-primary shadow-sm">
+    <div class="p-6">
+      <p class="text-sm font-bold uppercase text-primary">Session</p>
+      <h2 class="mt-1 text-2xl font-black text-primary">{{ auth.user()?.full_name }}</h2>
+      <dl class="mt-5 grid gap-4">
+        <div class="border-t border-primary pt-3">
+          <dt class="text-xs font-bold uppercase text-primary">Adresse email</dt>
+          <dd class="mt-1 break-words font-semibold text-primary">{{ auth.user()?.email }}</dd>
+        </div>
+        <div class="border-t border-primary pt-3">
+          <dt class="text-xs font-bold uppercase text-primary">Rôle</dt>
+          <dd class="mt-1 font-semibold text-primary">{{ auth.user()?.role }}</dd>
+        </div>
+        <div class="border-t border-primary pt-3">
+          <dt class="text-xs font-bold uppercase text-primary">Fin de période</dt>
+          <dd class="mt-1 font-semibold text-primary">{{ periodEnd }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
